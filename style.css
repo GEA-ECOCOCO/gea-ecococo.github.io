@@ -858,7 +858,7 @@ a.card{text-decoration:none;display:block}
 
 /* emblema institucional GEA Carbón */
 .logo-nav{padding:3px 12px}
-.logo-nav img{height:58px;width:auto}
+.logo-nav img{height:44px;width:auto}
 .pie-logo{height:84px;width:auto;padding:8px 14px;background:var(--crema)}
 @media(max-width:420px){.logo-nav img{height:48px}}
 
@@ -1899,3 +1899,12 @@ html.aj-open{overflow:hidden}
 .cs-cmp table{min-width:540px}
 .cs-cmp th,.cs-cmp td{font-size:.82rem;padding:9px 7px;overflow-wrap:normal;word-break:normal;hyphens:manual}
 .cs-cmp th{font-size:.74rem}
+
+/* Menú en pantallas medianas: con Montserrat el menú es más ancho, se compacta para que quepa junto al logo */
+@media(min-width:1001px) and (max-width:1360px){
+  nav .logo-nav img{height:38px}
+  nav .menu a{font-size:.74rem;padding:8px 6px;letter-spacing:.02em}
+  nav .menu{gap:0}
+  nav .wrap{gap:4px}
+  nav .share-btn{width:36px;height:36px}
+}

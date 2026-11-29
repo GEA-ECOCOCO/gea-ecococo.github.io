@@ -173,7 +173,7 @@
   /* ---------- pantallas ---------- */
   function loginHTML(aviso) {
     var demo = S.mode === 'demo';
-    return '<div class="login"><div class="tile"><img src="../img/logo-gea-carbon.svg" alt="GEA Carbón"></div>' +
+    return '<div class="login"><div class="tile"><img src="../img/brand/isotipo-gea-color.svg" alt="GEA Carbón"></div>' +
       '<h1>Panel GEA</h1><p>Clientes, pedidos, cobros y bodega de GEA Carbón | ECOCOCO.</p>' +
       (aviso ? '<div class="err" role="alert">' + esc(aviso) + '</div>' : '') +
       '<form id="f-login" autocomplete="off"><label class="fld"><span>Clave de acceso</span><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Clave de acceso" autofocus></label>' +
@@ -186,17 +186,17 @@
   function railBtn(r, nombre, icono) { return '<button class="nav" data-a="ir" data-r="' + r + '"' + (S.ruta === r ? ' aria-current="page"' : '') + '>' + ic(icono) + '<span>' + nombre + '</span></button>' }
   function shellConta(inner) {
     var u = S.user, demo = S.mode === 'demo' ? '<div class="demo"><span>Demostración con datos ficticios. No se guarda nada en tu hoja de Google.</span><button data-a="demoreset">Reiniciar demo</button></div>' : '';
-    return '<div class="shell" style="display:block"><div><header class="top"><div class="tile"><img src="../img/logo-gea-carbon.svg" alt=""></div><h1>Impuestos SAT<small>' + esc(fecha(hoy())) + '</small></h1><button class="avatar" data-a="salir" aria-label="Cerrar sesión de ' + esc(u.nombre) + '">' + esc(inicial(u.nombre)) + '</button></header>' + demo + '<main class="view" id="vista" style="max-width:760px;margin:0 auto">' + inner + '</main></div></div>';
+    return '<div class="shell" style="display:block"><div><header class="top"><div class="tile"><img src="../img/brand/isotipo-gea-color.svg" alt=""></div><h1>Impuestos SAT<small>' + esc(fecha(hoy())) + '</small></h1><button class="avatar" data-a="salir" aria-label="Cerrar sesión de ' + esc(u.nombre) + '">' + esc(inicial(u.nombre)) + '</button></header>' + demo + '<main class="view" id="vista" style="max-width:760px;margin:0 auto">' + inner + '</main></div></div>';
   }
   function shell(inner) {
     if (isConta()) return shellConta(inner);
     var adm = isAdmin(), u = S.user;
     var demo = S.mode === 'demo' ? '<div class="demo"><span>Demostración con datos ficticios. No se guarda nada en tu hoja de Google.</span><button data-a="demoreset">Reiniciar demo</button></div>' : '';
-    return '<div class="shell"><aside class="rail"><div class="brand"><div class="tile"><img src="../img/logo-gea-carbon.svg" alt=""></div><div><b>Panel GEA</b><small>GEA Carbón | ECOCOCO</small></div></div>' +
+    return '<div class="shell"><aside class="rail"><div class="brand"><div class="tile"><img src="../img/brand/isotipo-gea-color.svg" alt=""></div><div><b>Panel GEA</b><small>GEA Carbón | ECOCOCO</small></div></div>' +
       railBtn('inicio', 'Inicio', 'home') + railBtn('pedidos', 'Pedidos', 'ped') + railBtn('clientes', 'Clientes', 'users') + (adm ? railBtn('inventario', 'Inventario', 'box') + railBtn('costos', 'Costos', 'coin') + railBtn('asistente', 'Asistente', 'spark') : '') + railBtn('ajustes', 'Ajustes', 'gear') +
       '<button class="btn" data-a="nuevoped">' + ic('plus') + ' Nuevo pedido</button>' +
       '<div class="who"><div class="avatar">' + esc(inicial(u.nombre)) + '</div><div>' + esc(u.nombre) + '<br><small>' + (adm ? 'Administrador' : 'Vendedor') + '</small></div></div></aside>' +
-      '<div><header class="top"><div class="tile"><img src="../img/logo-gea-carbon.svg" alt=""></div><h1>' + TITULOS[S.ruta] + '<small>' + esc(fecha(hoy())) + '</small></h1><button class="avatar" data-a="ir" data-r="ajustes" aria-label="Ajustes y cuenta de ' + esc(u.nombre) + '">' + esc(inicial(u.nombre)) + '</button></header>' + demo +
+      '<div><header class="top"><div class="tile"><img src="../img/brand/isotipo-gea-color.svg" alt=""></div><h1>' + TITULOS[S.ruta] + '<small>' + esc(fecha(hoy())) + '</small></h1><button class="avatar" data-a="ir" data-r="ajustes" aria-label="Ajustes y cuenta de ' + esc(u.nombre) + '">' + esc(inicial(u.nombre)) + '</button></header>' + demo +
       '<main class="view" id="vista">' + inner + '</main></div>' +
       '<nav class="tabs' + (adm ? ' eight' : '') + '" aria-label="Secciones">' + (adm ? tabBtn('inicio', 'Inicio', 'home') + tabBtn('pedidos', 'Pedidos', 'ped') + tabBtn('clientes', 'Clientes', 'users') + '<button class="fab" data-a="nuevoped" aria-label="Nuevo pedido">' + ic('plus') + '</button>' + tabBtn('inventario', 'Inventario', 'box') + tabBtn('costos', 'Costos', 'coin') + tabBtn('asistente', 'Asistente', 'spark') + tabBtn('ajustes', 'Ajustes', 'gear') : tabBtn('inicio', 'Inicio', 'home') + tabBtn('pedidos', 'Pedidos', 'ped') + '<button class="fab" data-a="nuevoped" aria-label="Nuevo pedido">' + ic('plus') + '</button>' + tabBtn('clientes', 'Clientes', 'users') + tabBtn('ajustes', 'Ajustes', 'gear')) + '</nav></div>';
   }
