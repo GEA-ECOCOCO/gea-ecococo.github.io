@@ -1,13 +1,14 @@
 /* Panel GEA · carbón, brasa y ceniza. Hecho para usarse con una mano, en bodega o en ruta. */
-@font-face{font-family:"Anton";src:url("../fonts/Anton-Regular.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Montserrat";src:url("../fonts/Montserrat-var.woff") format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"GEA Display";src:url("../fonts/Montserrat-var.woff") format("woff");font-weight:800;font-display:swap}
 :root{
   --carbon:#1A1A1A;--carbon-2:#26231F;--carbon-3:#34302B;
   --brasa:#E85D04;--brasa-btn:#D65200;--brasa-2:#FF8A3D;--brasa-soft:#FBE3D0;
   --coco:#6B4226;--bosque:#2D6A4F;--bosque-soft:#D9ECE0;
   --crema:#F3EEE4;--papel:#FCFAF6;--ceniza:#DED6C7;--ceniza-2:#EAE4D8;
   --tinta:#1A1A1A;--suave:#6C6358;--alerta:#B3261E;--alerta-soft:#F8DDDA;--ambar-soft:#F3E4C9;
-  --display:"Anton","Arial Narrow",Impact,sans-serif;
-  --sans:ui-sans-serif,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"GEA Display","Montserrat","Segoe UI",Arial,sans-serif;
+  --sans:"Montserrat",ui-sans-serif,"Segoe UI",Roboto,Arial,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -27,7 +28,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .top{position:sticky;top:0;z-index:30;background:var(--carbon);color:var(--crema);display:flex;align-items:center;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .tile{width:38px;height:38px;border-radius:10px;background:var(--crema);display:grid;place-items:center;flex:none}
 .tile img{height:30px;width:auto;display:block}
-.top h1{font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.03em;flex:1;line-height:1;padding-top:3px}
+.top h1{font-family:var(--display);font-weight:400;font-size:16.32px;letter-spacing:.03em;flex:1;line-height:1;padding-top:3px}
 .top small{display:block;font-family:var(--sans);font-size:12px;color:#B9AD9B;letter-spacing:0;margin-top:3px}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--carbon-3);color:var(--crema);display:grid;place-items:center;font-weight:700;font-size:15px;border:1.5px solid #4a443d}
 .demo{background:var(--brasa-soft);color:#7A3200;font-size:13px;padding:8px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
@@ -48,7 +49,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
   .tabs{display:none}
   .rail{display:flex;flex-direction:column;gap:6px;background:var(--carbon);color:var(--crema);padding:22px 16px;position:sticky;top:0;height:100vh}
   .rail .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-  .rail .brand b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.03em;line-height:1;display:block;padding-top:3px}
+  .rail .brand b{font-family:var(--display);font-weight:400;font-size:17.68px;letter-spacing:.03em;line-height:1;display:block;padding-top:3px}
   .rail .brand small{color:#B9AD9B;font-size:12px}
   .rail .nav{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;color:#CFC5B5;font-weight:600}
   .rail .nav:hover{background:var(--carbon-2)}
@@ -99,7 +100,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .hero{position:relative;background:var(--carbon);color:var(--crema);border-radius:22px;padding:22px 20px 20px;overflow:hidden;margin-bottom:22px}
 .hero:before{content:"";position:absolute;inset:auto -30% -70% -10%;height:90%;background:radial-gradient(closest-side,rgba(232,93,4,.34),transparent 72%);pointer-events:none}
 .hero .lab{font-size:15px;color:#B9AD9B;position:relative}
-.hero .big{font-family:var(--display);font-size:68px;line-height:1.02;letter-spacing:.005em;position:relative;margin-top:2px}
+.hero .big{font-family:var(--display);font-size:46.24px;line-height:1.02;letter-spacing:.005em;position:relative;margin-top:2px}
 .hero .big em{font-style:normal;font-size:26px;color:var(--brasa-2);margin-left:6px;letter-spacing:.04em}
 .hero .sub{color:#CFC5B5;font-size:15px;position:relative;margin-top:2px}
 .meter{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:18px 0 12px;position:relative}
@@ -117,7 +118,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .fig{padding:2px 12px;border-left:1.5px solid var(--ceniza)}
 .fig:first-child{border-left:0;padding-left:2px}
 .fig .l{font-size:14px;color:var(--suave)}
-.fig .v{font-family:var(--display);font-size:30px;line-height:1.1;margin-top:2px}
+.fig .v{font-family:var(--display);font-size:20.4px;line-height:1.1;margin-top:2px}
 .fig .k{font-size:13px;color:var(--suave)}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 8px}
 .sec-h h2{font-size:19px;font-weight:800;letter-spacing:-.005em}
@@ -133,7 +134,7 @@ button.row:hover{background:#fff}
 .row .s{font-size:14px;color:var(--suave);line-height:1.35;margin-top:1px}
 .row .r{text-align:right}
 .row .r b{display:block;font-size:17px}
-.row .ini,.pick .ini{width:42px;height:42px;border-radius:12px;background:var(--carbon);color:var(--brasa-2);display:grid;place-items:center;font-family:var(--display);font-size:19px;padding-top:2px}
+.row .ini,.pick .ini{width:42px;height:42px;border-radius:12px;background:var(--carbon);color:var(--brasa-2);display:grid;place-items:center;font-family:var(--display);font-size:12.92px;padding-top:2px}
 .vacio{padding:26px 18px;text-align:center;color:var(--suave);font-size:15px}
 .vacio b{display:block;color:var(--tinta);font-size:17px;margin-bottom:4px}
 .chart{background:var(--papel);border-radius:18px;box-shadow:0 0 0 1px var(--ceniza-2);padding:14px 14px 10px}
@@ -152,7 +153,7 @@ button.row:hover{background:#fff}
 .stock:first-child{border-top:0}
 .stock .h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .stock .h b{font-size:16.5px}
-.stock .h span{font-family:var(--display);font-size:24px}
+.stock .h span{font-family:var(--display);font-size:16.32px}
 .stock .h span small{font-family:var(--sans);font-size:13px;color:var(--suave);margin-left:4px}
 .gauge{height:8px;background:var(--ceniza-2);border-radius:5px;margin:8px 0 4px;overflow:hidden}
 .gauge i{display:block;height:100%;border-radius:5px;background:var(--bosque)}
@@ -171,7 +172,7 @@ button.row:hover{background:#fff}
 .sheet-bg.on .sheet{transform:none}
 .grab{width:42px;height:5px;border-radius:3px;background:var(--ceniza);margin:9px auto 0;flex:none}
 .sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 6px;flex:none}
-.sh-h h2{font-family:var(--display);font-weight:400;font-size:25px;letter-spacing:.015em;line-height:1.1;padding-top:3px}
+.sh-h h2{font-family:var(--display);font-weight:400;font-size:17px;letter-spacing:.015em;line-height:1.1;padding-top:3px}
 .sh-h small{display:block;font-family:var(--sans);font-size:14px;color:var(--suave);letter-spacing:0;margin-top:2px}
 .sh-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ceniza-2);flex:none}
 .sh-b{padding:8px 18px 18px;overflow-y:auto;overscroll-behavior:contain}
@@ -183,7 +184,7 @@ button.row:hover{background:#fff}
 .kv b{text-align:right}
 .tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
 .tot span{color:var(--suave);font-size:15px}
-.tot b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1}
+.tot b{font-family:var(--display);font-weight:400;font-size:23.12px;line-height:1}
 .pick{background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--ceniza);margin-bottom:14px;overflow:hidden}
 .pick .sel{display:flex;align-items:center;gap:12px;padding:12px 14px}
 .pick .sel b{display:block}
@@ -232,7 +233,7 @@ button.row:hover{background:#fff}
 .login>*{position:relative;max-width:420px;width:100%;margin-left:auto;margin-right:auto}
 .login .tile{width:60px;height:60px;border-radius:16px;margin-bottom:22px;margin-left:0}
 .login .tile img{height:48px}
-.login h1{font-family:var(--display);font-weight:400;font-size:54px;line-height:1;letter-spacing:.02em}
+.login h1{font-family:var(--display);font-weight:400;font-size:36.72px;line-height:1;letter-spacing:.02em}
 .login p{color:#CFC5B5;margin:10px 0 24px}
 .login .fld>span{color:#CFC5B5}
 .login .fld input{background:var(--carbon-2);border-color:var(--carbon-3);color:#fff;font-size:26px;letter-spacing:.5em;text-align:center;min-height:60px}
