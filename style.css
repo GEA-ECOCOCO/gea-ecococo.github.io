@@ -1732,6 +1732,13 @@ html[data-tema="consultora"] .cart-float.cf-cot:hover,html[data-tema="consultora
 .gc-tx b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.03em;font-size:0.646rem;color:#9BF8FC;font-weight:400}
 .gc-tx small{font-size:.76rem;line-height:1.25;color:#C9DCE8}
 .gc-go{flex:none;color:#4CC3FF;font-size:1.2rem}
+/* Anuncio de GEAdrive (empresa hermana del grupo) */
+.gd-promo{background:rgba(20,21,23,.94);border-color:rgba(215,58,46,.5)}
+.gd-promo:hover{border-color:#D73A2E}
+.gd-promo img{height:37px;width:37px;border-radius:9px}
+.gd-promo .gc-tx b{color:#FF8A80}
+.gd-promo .gc-tx small{color:#D6DADF}
+.gd-promo .gc-go{color:#D73A2E}
 
 /* Barra superior y navegación de GEA Consultora: aspecto de plataforma de sistemas */
 html[data-tema="consultora"] .topstrip{background:linear-gradient(90deg,#061A29,#0C2F48 60%,#0A2A3F);border-bottom:1px solid rgba(76,195,255,.2);color:#9BF8FC}
