@@ -125,7 +125,7 @@ function add(role,text,fk){
     if(speakNext){speakNext=false;if(!muted)speak(text,sb)}}
   if(shr&&window.GEA_SHARE_APP){var sh=el('button','chat-ln chat-inst',null);sh.innerHTML=L('Compartir la app','Share the app')+ic('ar',15);sh.type='button';sh.addEventListener('click',function(){window.GEA_SHARE_APP()});m.appendChild(sh)}
   if(inst&&!(window.GEA_INSTALL&&GEA_INSTALL.standalone())){var ib=el('button','chat-ln chat-inst',null);ib.innerHTML=L('Instalar la app','Install the app')+ic('ar',15);ib.type='button';var hp=el('p','chat-hp');hp.hidden=true;
-    ib.addEventListener('click',function(){track('click_instalar_app',{origen:'asistente'});if(!window.GEA_INSTALL)return;GEA_INSTALL.install(function(r,h){if(r==='manual'){hp.textContent=h;hp.hidden=false}else if(r==='ok'){ib.remove()}})});
+    ib.addEventListener('click',function(){track('click_instalar_app',{origen:'asistente'});if(!window.GEA_INSTALL)return;GEA_INSTALL.install(function(r,h){if(r==='manual'||r==='apk'){hp.textContent=h;hp.hidden=false}else if(r==='ok'){ib.remove()}})});
     m.appendChild(ib);m.appendChild(hp)}
   log.appendChild(m);log.scrollTop=log.scrollHeight;return m;
 }

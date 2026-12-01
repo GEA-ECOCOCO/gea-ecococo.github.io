@@ -821,7 +821,8 @@ window.addEventListener('pageshow', function () { document.body.classList.remove
 /* App instalable (PWA): service worker + invitación a instalar */
 (function(){
   if('serviceWorker' in navigator){addEventListener('load',function(){try{navigator.serviceWorker.register('/sw.js').catch(function(){})}catch(e){}})}
-  function std(){try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
+  var enApp=false;try{if(/[?&]app=android/.test(location.search))sessionStorage.setItem('gea_app','1');enApp=!!sessionStorage.getItem('gea_app')}catch(e){}
+  function std(){if(enApp)return true;try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}}
   var en=(document.documentElement.lang||'').indexOf('en')===0,dp=null;
   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   function help(){
@@ -829,21 +830,25 @@ window.addEventListener('pageshow', function () { document.body.classList.remove
     return en?'On Android: open the browser menu (the three dots) and tap "Install app" or "Add to Home screen".':'En Android: abre el menú del navegador (los tres puntos) y toca "Instalar aplicación" o "Añadir a pantalla de inicio".';
   }
   /* Se expone para el chat: install(cb) intenta el aviso nativo; si no hay, devuelve instrucciones */
+  /* En Android se ofrece la app nativa (APK) cuando ya está publicada (apk.json lo crea GitHub Actions) */
+  var android=/android/i.test(navigator.userAgent),apk=null;
+  if(android&&!std())fetch('/apk.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.url){apk=j.url;var b=document.querySelector('[data-app-install]');if(b)b.textContent=en?'Download':'Descargar';var f=document.getElementById('pwa-i');if(f)f.textContent=en?'Download the ECOCOCO app':'Descargar la app ECOCOCO'}}).catch(function(){});
   window.GEA_INSTALL={standalone:std,help:help,install:function(cb){
+    if(apk){location.href=apk;cb&&cb('apk',en?'Downloading ecococo.apk. When it finishes, open it and tap "Install".':'Descargando ecococo.apk. Cuando termine, ábrala y toque "Instalar".');return}
     if(dp){var p=dp;dp=null;p.prompt();p.userChoice.then(function(c){cb&&cb(c&&c.outcome==='accepted'?'ok':'no')},function(){cb&&cb('no')})}
     else cb&&cb('manual',help())}};
   var promo=document.querySelector('[data-app-promo]');
   if(promo&&!std()){promo.hidden=false;var pb=promo.querySelector('[data-app-install]'),pn=promo.querySelector('[data-app-note]');
-    pb.addEventListener('click',function(){try{window.geaTrack&&geaTrack('click_instalar_app',{origen:'inicio'})}catch(e){}GEA_INSTALL.install(function(r,h){if(r==='manual'){pn.textContent=h;pn.hidden=false}else if(r==='ok')promo.hidden=true})})}
+    pb.addEventListener('click',function(){try{window.geaTrack&&geaTrack('click_instalar_app',{origen:'inicio'})}catch(e){}GEA_INSTALL.install(function(r,h){if(r==='manual'||r==='apk'){pn.textContent=h;pn.hidden=false}else if(r==='ok')promo.hidden=true})})}
   if(std())return;
   function mount(){
     if(document.getElementById('pwa-i'))return;
     var f=document.querySelector('footer.pie .wrap');if(!f)return;
     var d=document.createElement('div');d.className='pwa-box';
     var b=document.createElement('button');b.id='pwa-i';b.type='button';b.className='pwa-i';
-    b.textContent=en?'Install the ECOCOCO app':'Instalar la app ECOCOCO';
+    b.textContent=apk?(en?'Download the ECOCOCO app':'Descargar la app ECOCOCO'):(en?'Install the ECOCOCO app':'Instalar la app ECOCOCO');
     var n=document.createElement('p');n.className='pwa-n';n.hidden=true;
-    b.onclick=function(){GEA_INSTALL.install(function(r,h){if(r==='manual'){n.textContent=h;n.hidden=false}else if(r==='ok'){d.remove()}})};
+    b.onclick=function(){GEA_INSTALL.install(function(r,h){if(r==='manual'||r==='apk'){n.textContent=h;n.hidden=false}else if(r==='ok'){d.remove()}})};
     d.appendChild(b);d.appendChild(n);f.appendChild(d);
   }
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
@@ -1054,4 +1059,12 @@ window.addEventListener('pageshow', function () { document.body.classList.remove
   window.addEventListener('pageshow',cerrar);
   document.addEventListener('DOMContentLoaded',cerrar);
   setTimeout(cerrar,0);
+})();
+
+/* El anuncio de GEAdrive mide lo mismo que la invitación a instalar la app ECOCOCO */
+(function(){
+  function igualar(){var a=document.querySelector('[data-app-promo]'),g=document.querySelector('.gd-promo');if(!g)return;g.style.minHeight='';
+    if(a&&!a.hidden&&a.offsetHeight)g.style.minHeight=a.offsetHeight+'px'}
+  function init(){igualar();setTimeout(igualar,800);addEventListener('resize',igualar)}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// ECOCOCO para Android: app nativa (Trusted Web Activity) que abre https://gea-ecococo.github.io a pantalla completa.
+// La versión y la firma las pone GitHub Actions al compilar.
+def codigoVersion = (project.findProperty('codigoVersion') ?: '1') as Integer
+def nombreVersion = (project.findProperty('nombreVersion') ?: '1.0') as String
+def archivoFirma = System.getenv('FIRMA_ARCHIVO')
+
+android {
+    namespace 'com.gea.ecococo'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.gea.ecococo'
+        minSdk 21
+        targetSdk 34
+        versionCode codigoVersion
+        versionName nombreVersion
+        resValue 'string', 'url_inicio', "https://gea-ecococo.github.io/?utm_source=android&app=android&v=${nombreVersion}"
+    }
+
+    signingConfigs {
+        if (archivoFirma) {
+            release {
+                storeFile file(archivoFirma)
+                storePassword System.getenv('APK_CLAVE')
+                keyAlias 'ecococo'
+                keyPassword System.getenv('APK_CLAVE')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (archivoFirma) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
